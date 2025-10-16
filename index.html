@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Internet 20GB</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+  body{background:#0b1e3a;color:#fff;display:flex;justify-content:center;align-items:center;min-height:100vh;padding:20px;}
+  .container{background:#112b57;padding:24px;border-radius:18px;max-width:420px;width:100%;text-align:center;box-shadow:0 10px 25px rgba(0,0,0,0.3);}
+  h2{margin:18px 0;font-size:1.3rem;}
+  button{background:#00b894;color:#fff;border:none;padding:12px 22px;border-radius:8px;font-size:1rem;cursor:pointer;transition:0.3s;}
+  button:hover{background:#019870;}
+  input{width:100%;padding:12px;border-radius:8px;border:none;margin-top:10px;}
+  .loader{width:100%;height:14px;background:#183a6f;border-radius:7px;margin:16px 0;overflow:hidden;}
+  .progress{height:100%;width:0;background:#00ff8c;transition:width 0.3s ease;}
+  .status{font-size:0.9rem;color:#e0e0e0;}
+  .banner img{width:100%;b>order-radius:12px;margin-bottom:15px;}
+  .share-buttons{display:flex;justify-content:space-around;margin-top:20px;}
+  .share-buttons button{flex:1;margin:0 4px;}
+  .comment-box{margin-top:30px;text-align:left;}
+  textarea{width:100%;height:80px;padding:10px;border-radius:8px;border:none;margin-top:10px;}
+  .comment-box button{width:100%;margin-top:8px;}
+</style>
+</head>
+<body>
+<div class="container" id="app">
+  <div class="banner">
+    <img src="https://599cdn.com/bangladesh/b2025.jpg" alt="Free Internet Banner">
+  </div
+  <h2>🎁 ফ্রি ইন্টারনেট ২০GB অফার!</h2>
+  <p>নিচের বাটনে ক্লিক করে শুরু করুন 👇</p>
+  <button onclick="startProcess()">শুরু করুন</button>
+</div>
+
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+
+<script>
+// ============================ Firebase Setup ============================
+const firebaseConfig = {
+  apiKey: "AIzaSyAHE2Y-UCzrBaGu5_-hym6XmhdoN-HKd-0",
+  authDomain: "imini-7a368.firebaseapp.com",
+  databaseURL: "https://imini-7a368-default-rtdb.firebaseio.com",
+  projectId: "imini-7a368",
+  storageBucket: "imini-7a368.firebasestorage.app",
+  messagingSenderId: "1016627031133",
+  appId: "1:1016627031133:web:e8b3ccbd24959fdaf671b4",
+  measurementId: "G-GDWW31HBET"
+};
+firebase.initializeApp(firebaseConfig);
+const db = firebase.database();
+
+// ============================ App ============================
+const app = document.getElementById("app");
+
+function startProcess(){
+  app.innerHTML = `
+    <div class="banner">
+      <img src="https://i.ibb.co/Ch3G2dq/offer-banner.jpg" alt="Offer Banner">
+    </div>
+    <h2>⏳ চেক করা হচ্ছে...</h2>
+    <div class="loader"><div class="progress" id="progress"></div></div>
+    <p class="status" id="status">আমরা আপনার যোগ্যতা যাচাই করছি...</p>
+  `;
+
+  let progress = 0;
+  const bar = document.getElementById("progress");
+  const status = document.getElementById("status");
+
+  const loading = setInterval(()=>{
+    progress += 10;
+    bar.style.width = progress + "%";
+    if(progress>=100){
+      clearInterval(loading);
+      status.innerText = "✅ যাচাই সম্পন্ন!";
+      setTimeout(()=> askPhone(),700);
+    }
+  },400);
+}
+
+function askPhone(){
+  app.innerHTML = `
+    <div class="banner">
+      <img src="https://i.ibb.co/Ch3G2dq/offer-banner.jpg" alt="Offer Banner">
+    </div>
+    <h2>📱 আপনার ফোন নাম্বার লিখুন</h2>
+    <input type="tel" id="phone" placeholder="01XXXXXXXXX" maxlength="11">
+    <button onclick="verifyPhone()">পাঠান</button>
+  `;
+}
+
+function verifyPhone(){
+  const phone = document.getElementById("phone").value.trim();
+  if(!/^01[0-9]{9}$/.test(phone)){
+    alert("দয়া করে একটি সঠিক বাংলাদেশি নাম্বার লিখুন");
+    return;
+  }
+
+  app.innerHTML = `
+    <div class="banner">
+      <img src="https://i.ibb.co/Ch3G2dq/offer-banner.jpg" alt="Offer Banner">
+    </div>
+    <h2>🎉 অভিনন্দন! আপনি ২০GB জিতেছেন!</h2>
+    <div class="loader"><div class="progress" id="prog"></div></div>
+    <p class="status" id="status">অভিনন্দন যাচাই হচ্ছে...</p>
+  `;
+
+  let progress = 0;
+  const prog = document.getElementById("prog");
+  const status = document.getElementById("status");
+
+  const interval = setInterval(()=>{
+    progress += 10;
+    prog.style.width = progress + "%";
+    if(progress >= 100){
+      clearInterval(interval);
+      status.innerText = "✅ যাচাই সম্পন্ন!";
+      setTimeout(()=> shareStep(phone), 700);
+    }
+  },400);
+}
+
+function shareStep(phone){
+  app.innerHTML = `
+    <div class="banner">
+      <img src="https://i.ibb.co/Ch3G2dq/offer-banner.jpg" alt="Offer Banner">
+    </div>
+    <h2>অভিনন্দন! আপনার নাম্বারটি ফ্রি ২০GB পাওয়ার যোগ্য 🎉</h2>
+    <p>এই অফারটি সক্রিয় করতে, নিচের যে কোনো একটি বাটনে ক্লিক করে ২০ জন বন্ধুর সাথে শেয়ার করুন।</p>
+
+    <div class="loader"><div class="progress" id="shareBar"></div></div>
+    <p id="shareText">০/২০ জন শেয়ার সম্পন্ন</p>
+
+    <div class="share-buttons">
+      <button onclick="addShare('${phone}')">WhatsApp</button>
+      <button onclick="addShare('${phone}')">Messenger</button>
+    </div>
+
+    <div class="comment-box">
+      <h3>💬 Comment Section</h3>
+      <textarea placeholder="আপনার মতামত লিখুন..."></textarea>
+      <button>পোস্ট করুন</button>
+    </div>
+  `;
+}
+
+function addShare(phone){
+  const userRef = db.ref('users/' + phone);
+  userRef.once('value', snapshot=>{
+    let count = snapshot.val() ? snapshot.val().refers : 0;
+    count++;
+    userRef.set({refers: count});
+
+    const bar = document.getElementById("shareBar");
+    const text = document.getElementById("shareText");
+    const percent = Math.min((count/20)*100,100);
+    bar.style.width = percent + "%";
+    text.innerText = `${count}/২০ জন শেয়ার সম্পন্ন`;
+
+    if(count>=20){
+      app.innerHTML = `
+        <h2>🎉 অভিনন্দন! আপনি ২০টি রেফার সম্পন্ন করেছেন!</h2>
+        <p>👉 নিচের বাটনে ক্লিক করে আপনার ২০GB সংগ্রহ করুন।</p>
+        <button onclick="window.location.href='https://forms.gle/exampleForm'">সংগ্রহ করুন</button>
+      `;
+    }
+  });
+}
+</script>
+</body>
+</html>
